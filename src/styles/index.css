@@ -1,0 +1,163 @@
+body {
+  margin: 0;
+  padding: 0;
+  font-family: Inter;
+}
+
+* {
+  box-sizing: border-box;
+  line-height: normal;
+  font-family: inherit;
+  margin: unset;
+}
+
+/* Fix ReactFlow z-index issues */
+.react-flow__node {
+  z-index: 10 !important;
+}
+
+.react-flow__handle {
+  z-index: 15 !important;
+}
+
+.react-flow__edge {
+  z-index: 5 !important;
+}
+
+.react-flow__controls {
+  z-index: 20 !important;
+}
+
+.react-flow__minimap {
+  z-index: 20 !important;
+}
+
+.react-flow__panel {
+  z-index: 30 !important;
+}
+
+/* Improve drag and drop experience */
+.dragging {
+  opacity: 0.5;
+  transform: scale(0.95);
+}
+
+.drag-over {
+  background-color: rgba(99, 102, 241, 0.1) !important;
+  border-color: rgba(99, 102, 241, 0.5) !important;
+}
+
+/* Fix component palette scrolling */
+.component-palette {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+}
+
+.component-palette::-webkit-scrollbar {
+  width: 6px;
+}
+
+.component-palette::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.component-palette::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.2);
+  border-radius: 3px;
+}
+
+.component-palette::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(255, 255, 255, 0.3);
+}
+
+/* Ensure proper layering for glassmorphic effects */
+.glassmorphic {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Fix button overlapping in panels */
+.react-flow__panel button {
+  position: relative;
+  z-index: 1;
+}
+
+/* Improve node selection visibility */
+.react-flow__node.selected {
+  box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.8) !important;
+}
+
+/* Fix connection line visibility */
+.react-flow__connection-line {
+  z-index: 8 !important;
+}
+
+/* Ensure proper canvas background */
+.react-flow__pane {
+  background-color: #0F172A !important;
+}
+
+/* Smooth transitions for all interactive elements */
+.react-flow__node,
+.react-flow__handle,
+.react-flow__edge,
+.react-flow__panel,
+.react-flow__controls,
+.react-flow__minimap {
+  transition: all 0.2s ease-in-out;
+}
+
+/* Enhanced drag and drop feedback */
+.react-flow__pane.drag-over {
+  background-color: rgba(99, 102, 241, 0.05) !important;
+}
+
+/* Improve handle visibility and interaction */
+.react-flow__handle {
+  transition: all 0.2s ease-in-out;
+}
+
+.react-flow__handle:hover {
+  transform: scale(1.2);
+  background-color: #8B5CF6 !important;
+}
+
+/* Better edge styling */
+.react-flow__edge-path {
+  stroke-width: 2;
+  stroke: #6366F1;
+}
+
+.react-flow__edge:hover .react-flow__edge-path {
+  stroke-width: 3;
+  stroke: #8B5CF6;
+}
+
+/* Improve panel visibility */
+.react-flow__panel {
+  pointer-events: auto;
+}
+
+/* Fix any potential overflow issues */
+.react-flow__viewport {
+  overflow: visible !important;
+}
+
+/* Ensure proper text rendering */
+.react-flow__node text {
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  fill: #F8FAFC;
+}
+
+/* Improve connection line appearance */
+.react-flow__connection-line {
+  stroke: #6366F1;
+  stroke-width: 2;
+  stroke-dasharray: 5,5;
+}
+
+.react-flow__connection-line:hover {
+  stroke: #8B5CF6;
+  stroke-width: 3;
+}
