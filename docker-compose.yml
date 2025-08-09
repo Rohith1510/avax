@@ -1,0 +1,32 @@
+version: '3.8'
+
+services:
+  avalanche-node:
+    image: avalabs/avalanchego:latest
+    container_name: avalanche-node
+    ports:
+      - "9650:9650"
+      - "9651:9651"
+    volumes:
+      - avalanche-data:/root/.avalanchego
+    environment:
+      - AVALANCHE_NETWORK_ID=5
+      - AVALANCHE_SNOWMAN_API_ENDPOINT=/ext/bc/C/rpc
+    command: >
+      --network-id=5
+      --http-port=9650
+      --staking-port=9651
+      --public-ip=127.0.0.1
+      --staking-tls-cert-file=/root/.avalanchego/staking.crt
+      --staking-tls-key-file=/root/.avalanchego/staking.key
+      --log-level=info
+      --api-ipcs-enabled=true
+      --http-cors-domains=*
+      --http-allowed-origins=*
+      --http-allowed-hosts=*
+      --http-allowed-methods=*
+      --http-allowed-headers=*
+    restart: unless-stopped
+
+volumes:
+  avalanche-data:

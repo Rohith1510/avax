@@ -1,5 +1,5 @@
 import React from "react";
-import { BrowserRouter, Routes as RouterRoutes, Route } from "react-router-dom";
+import { Routes as RouterRoutes, Route } from "react-router-dom";
 import ScrollToTop from "components/ScrollToTop";
 import ErrorBoundary from "components/ErrorBoundary";
 import NotFound from "pages/NotFound";
@@ -12,22 +12,31 @@ import MonitoringDashboard from './pages/monitoring-dashboard';
 
 const Routes = () => {
   return (
-    <BrowserRouter>
-      <ErrorBoundary>
-        <ScrollToTop />
-        <RouterRoutes>
-          {/* Define your route here */}
-          <Route path="/" element={<DeploymentDashboard />} />
-          <Route path="/template-library" element={<TemplateLibrary />} />
-          <Route path="/main-application-landing" element={<MainApplicationLanding />} />
-          <Route path="/subnet-builder-interface" element={<SubnetBuilderInterface />} />
-          <Route path="/initial-landing-page" element={<InitialLandingPage />} />
-          <Route path="/deployment-dashboard" element={<DeploymentDashboard />} />
-          <Route path="/monitoring-dashboard" element={<MonitoringDashboard />} />
-          <Route path="*" element={<NotFound />} />
-        </RouterRoutes>
-      </ErrorBoundary>
-    </BrowserRouter>
+    <ErrorBoundary>
+      <ScrollToTop />
+      <RouterRoutes>
+        {/* Initial landing page with wallet connection */}
+        <Route path="/" element={<InitialLandingPage />} />
+        
+        {/* Main application routes (require wallet connection) */}
+        <Route path="/app" element={<MainApplicationLanding />} />
+        <Route path="/builder" element={<SubnetBuilderInterface />} />
+        <Route path="/dashboard/:subnetId" element={<DeploymentDashboard />} />
+        <Route path="/monitor/:subnetId" element={<MonitoringDashboard />} />
+        <Route path="/templates" element={<TemplateLibrary />} />
+        
+        {/* Legacy routes for backward compatibility */}
+        <Route path="/main-application-landing" element={<MainApplicationLanding />} />
+        <Route path="/subnet-builder-interface" element={<SubnetBuilderInterface />} />
+        <Route path="/initial-landing-page" element={<InitialLandingPage />} />
+        <Route path="/deployment-dashboard" element={<DeploymentDashboard />} />
+        <Route path="/monitoring-dashboard" element={<MonitoringDashboard />} />
+        <Route path="/template-library" element={<TemplateLibrary />} />
+        
+        {/* 404 handler */}
+        <Route path="*" element={<NotFound />} />
+      </RouterRoutes>
+    </ErrorBoundary>
   );
 };
 
